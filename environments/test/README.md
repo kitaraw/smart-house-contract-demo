@@ -11,4 +11,12 @@
 npm test
 npm run demo -- all
 npm run demo -- bedrooms
+npm run demo -- interactive
 ```
+
+В интерактивном режиме: `set bedroom1 1200`, `set bedroom2 1300`,
+`set bedroom3 1400` включают три комнаты и последовательно выбирают скорости 1, 2, 3.
+`status` показывает состояние, `reset` сбрасывает модель, `exit` завершает работу.
+Полная инструкция с ожидаемыми результатами находится в [основном README](../../README.md).
+
+Это модель на Node.js, а не эмулятор движка wb-rules. Production-правила проверяют отдельно на стенде.

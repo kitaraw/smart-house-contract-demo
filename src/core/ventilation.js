@@ -61,7 +61,7 @@ export class VentilationController {
       0
     );
 
-    setValve(this.#output, channel.valve, active, `${groupId}/${channelId}`);
+    if (channel.valve) setValve(this.#output, channel.valve, active, `${groupId}/${channelId}`);
 
     if (group.kind === "multi") {
       const speed = Math.min(activeCount, group.fan.speeds.length);

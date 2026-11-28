@@ -7,7 +7,7 @@ export default {
   thresholds: {
     bedroomCo2: { direction: "above", on: 1000, off: 600, unit: "ppm" },
     bathroomHumidity: { direction: "above", on: 80, off: 60, unit: "%" },
-    livingCo2: { direction: "above", on: 900, off: 550, unit: "ppm" },
+    livingCo2: { direction: "above", on: 1000, off: 600, unit: "ppm" },
     heatingTemperature: { direction: "below", on: 20.5, off: 21.5, unit: "°C" }
   },
   ventilation: {
@@ -52,8 +52,7 @@ export default {
         fan: { device: "demo-living-fan", control: "run" },
         channels: [
           {
-            id: "co2",
-            valve: { mode: "hold", device: "demo-living-damper", open: "open", close: "close" }
+            id: "co2"
           }
         ]
       }

@@ -44,6 +44,7 @@ export function validateConfig(config) {
     }));
     for (const channel of group.channels) {
       if (!channel.id) errors.push(`${groupId}: channel id is required`);
+      if (!channel.valve && group.kind === "single") continue;
       if (channel.valve?.mode === "pulse") {
         register(`${groupId}:${channel.id}:open`, { device: channel.valve.device, control: channel.valve.open });
         register(`${groupId}:${channel.id}:close`, { device: channel.valve.device, control: channel.valve.close });

@@ -12,6 +12,16 @@ test("bedroom demand selects the corresponding fan speed", () => {
   system.sensor("bedrooms", "guest", 1200);
   assert.equal(system.output.get({ device: "demo-bedroom-fan", control: "speed-1" }), false);
   assert.equal(system.output.get({ device: "demo-bedroom-fan", control: "speed-2" }), true);
+  system.sensor("bedrooms", "office", 1400);
+  assert.equal(system.output.get({ device: "demo-bedroom-fan", control: "speed-2" }), false);
+  assert.equal(system.output.get({ device: "demo-bedroom-fan", control: "speed-3" }), true);
+});
+
+test("living room has only a fan, without valve outputs", () => {
+  const system = createSystem(config);
+  system.sensor("livingRoom", "co2", 1200);
+  assert.equal(Object.keys(system.output.snapshot()).length, 1);
+  assert.equal(system.output.get({ device: "demo-living-fan", control: "run" }), true);
 });
 
 test("hysteresis prevents premature ventilation shutdown", () => {
