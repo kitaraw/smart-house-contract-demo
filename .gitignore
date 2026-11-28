@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+*.local.js
+*.local.json
+*.secret.*
+environments/production/config.js
+environments/production/wb-rules/config.js
+environments/production/wb-rules/config.cjs
+environments/production/wb-rules/config.local.cjs
+*.log
+.DS_Store
+Thumbs.db
